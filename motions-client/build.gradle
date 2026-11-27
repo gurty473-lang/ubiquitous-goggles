@@ -1,0 +1,17 @@
+// Motion Client is distributed as a finished Fabric mod jar (libs/MotionClient.jar).
+// This build copies it to build/libs/motions-client-<version>.jar so CI can publish it.
+plugins {
+    id 'base'
+}
+
+version = '1.0.0'
+
+tasks.register('packageJar', Copy) {
+    from('libs/MotionClient.jar')
+    into(layout.buildDirectory.dir('libs'))
+    rename { "motions-client-${project.version}.jar" }
+}
+
+tasks.named('assemble') {
+    dependsOn 'packageJar'
+}
